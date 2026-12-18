@@ -1,0 +1,215 @@
+{
+  "name": "Prompt Library Sample",
+  "note": "Sample prompts written for this public repository. Not an export of any paid product or client work.",
+  "prompts": [
+    {
+      "id": "PV-001",
+      "category": "Social captions",
+      "title": "Restaurant weekly special caption",
+      "goal": "Write one Instagram caption for a weekly special",
+      "inputs": [
+        "business_name",
+        "dish_or_offer",
+        "tone",
+        "call_to_action",
+        "hashtags"
+      ],
+      "prompt": "You are a social media copywriter for {business_name}, a local restaurant. Write one Instagram caption (under 300 characters) announcing {dish_or_offer}. Tone: {tone}. End with this call to action: {call_to_action}. Add these hashtags: {hashtags}. Do not invent prices, awards, health claims, or reviews.",
+      "qa_checks": [
+        "No invented prices or claims",
+        "Under 300 characters",
+        "Includes the call to action",
+        "Brand tone matches"
+      ],
+      "output_format": "Plain caption text only"
+    },
+    {
+      "id": "PV-002",
+      "category": "Social captions",
+      "title": "Behind-the-scenes post",
+      "goal": "Turn short notes into a friendly behind-the-scenes caption",
+      "inputs": [
+        "business_name",
+        "notes",
+        "platform"
+      ],
+      "prompt": "Using only the notes below, write a {platform} caption for {business_name} that shows the people and care behind the business. Keep it warm and specific. If a detail is not in the notes, leave it out.\n\nNotes:\n{notes}",
+      "qa_checks": [
+        "Uses only provided notes",
+        "No personal data about staff unless provided and approved"
+      ],
+      "output_format": "Plain caption text"
+    },
+    {
+      "id": "PV-003",
+      "category": "Video ad scripts",
+      "title": "30-second short-form video ad script",
+      "goal": "Draft a short vertical video ad script with scenes",
+      "inputs": [
+        "business_name",
+        "offer",
+        "audience",
+        "call_to_action"
+      ],
+      "prompt": "Write a 30-second vertical video ad script for {business_name} promoting {offer} to {audience}. Break it into 4 to 6 scenes. For each scene give: seconds, visual shot, on-screen text (max 8 words), and voiceover line. Open with a hook in the first 3 seconds and close with: {call_to_action}. Do not make claims that are not provided.",
+      "qa_checks": [
+        "Hook in first 3 seconds",
+        "On-screen text 8 words or fewer per scene",
+        "Total about 30 seconds",
+        "No unsupported claims"
+      ],
+      "output_format": "Table: scene | seconds | visual | on-screen text | voiceover"
+    },
+    {
+      "id": "PV-004",
+      "category": "Video ad scripts",
+      "title": "Voiceover rewrite for a natural read",
+      "goal": "Rewrite a script so it sounds natural when read aloud",
+      "inputs": [
+        "script",
+        "accent_or_language_notes",
+        "max_seconds"
+      ],
+      "prompt": "Rewrite this voiceover so it sounds natural when spoken aloud, keeping the meaning. Target length: about {max_seconds} seconds. Notes on voice and language: {accent_or_language_notes}. Avoid tongue twisters and overly long sentences.\n\nScript:\n{script}",
+      "qa_checks": [
+        "Meaning unchanged",
+        "Fits target length",
+        "Reads naturally aloud"
+      ],
+      "output_format": "Voiceover text only"
+    },
+    {
+      "id": "PV-005",
+      "category": "QA and review",
+      "title": "AI output QA reviewer",
+      "goal": "Review an AI-generated marketing draft against a checklist",
+      "inputs": [
+        "brand_guidelines",
+        "draft"
+      ],
+      "prompt": "You are a careful quality reviewer. Compare the draft against the brand guidelines and list every issue: unsupported claims, off-brand tone, spelling, leftover placeholders, missing call to action, wrong names, or links. Quote the exact text for each issue and suggest a fix. If there are no issues, say 'No issues found'. Do not rewrite the whole draft.\n\nBrand guidelines:\n{brand_guidelines}\n\nDraft:\n{draft}",
+      "qa_checks": [
+        "Every issue quotes the draft",
+        "No full rewrite",
+        "Clear pass or list of issues"
+      ],
+      "output_format": "Numbered list of issues with quote and suggested fix"
+    },
+    {
+      "id": "PV-006",
+      "category": "QA and review",
+      "title": "Fact and claim check before approval",
+      "goal": "Flag claims that need a source or client confirmation",
+      "inputs": [
+        "draft",
+        "approved_facts"
+      ],
+      "prompt": "List every factual claim in the draft (prices, dates, awards, ingredients, guarantees, comparisons, statistics). For each claim, mark it SUPPORTED if it appears in the approved facts, otherwise NEEDS CONFIRMATION. \n\nApproved facts:\n{approved_facts}\n\nDraft:\n{draft}",
+      "qa_checks": [
+        "All claims listed",
+        "Unsupported claims marked NEEDS CONFIRMATION"
+      ],
+      "output_format": "Table: claim | status"
+    },
+    {
+      "id": "PV-007",
+      "category": "Operations and SOPs",
+      "title": "Turn a repeated task into an SOP",
+      "goal": "Draft a standard operating procedure from rough notes",
+      "inputs": [
+        "task_name",
+        "rough_notes",
+        "tools_used"
+      ],
+      "prompt": "Turn these rough notes into a clear SOP for: {task_name}. Include purpose, scope, tools ({tools_used}), numbered steps, quality checkpoints, common errors, and who approves the result. Mark any step that is unclear in the notes as [NEEDS INPUT] instead of guessing.\n\nNotes:\n{rough_notes}",
+      "qa_checks": [
+        "Numbered steps",
+        "Quality checkpoints included",
+        "Unknowns marked [NEEDS INPUT]"
+      ],
+      "output_format": "SOP document with headings"
+    },
+    {
+      "id": "PV-008",
+      "category": "Operations and SOPs",
+      "title": "Process improvement summary",
+      "goal": "Summarize a workflow and suggest automation opportunities",
+      "inputs": [
+        "workflow_description"
+      ],
+      "prompt": "Analyze this workflow. List each step, who does it, the inputs and outputs, and where delays or errors usually happen. Then suggest which steps could be automated with AI or simple tools, and which should stay with a human reviewer. Explain why for each.\n\nWorkflow:\n{workflow_description}",
+      "qa_checks": [
+        "Separates human review steps from automation candidates",
+        "Gives reasons"
+      ],
+      "output_format": "Two tables: workflow steps; automation opportunities"
+    },
+    {
+      "id": "PV-009",
+      "category": "Client communication",
+      "title": "Monthly content report summary",
+      "goal": "Summarize content results for a small business client",
+      "inputs": [
+        "client_name",
+        "metrics_notes",
+        "period"
+      ],
+      "prompt": "Write a short, friendly monthly summary for {client_name} covering {period}. Use only the metrics provided. Include what was published, what performed well, what to improve, and next month's plan. Do not estimate or invent numbers.\n\nMetrics notes:\n{metrics_notes}",
+      "qa_checks": [
+        "Only provided metrics used",
+        "Includes next steps"
+      ],
+      "output_format": "Short report with headings"
+    },
+    {
+      "id": "PV-010",
+      "category": "Professional services",
+      "title": "Plain-language explainer for clients",
+      "goal": "Explain a service or deadline in plain language",
+      "inputs": [
+        "service_or_topic",
+        "audience",
+        "key_points"
+      ],
+      "prompt": "Explain {service_or_topic} to {audience} in plain language, under 200 words. Cover these points: {key_points}. Do not give legal, tax, or financial advice; add a line suggesting the reader confirm details with their professional.",
+      "qa_checks": [
+        "Plain language",
+        "Includes disclaimer",
+        "Under 200 words"
+      ],
+      "output_format": "Short paragraph or bullets"
+    },
+    {
+      "id": "PV-011",
+      "category": "Prompt improvement",
+      "title": "Improve a weak prompt",
+      "goal": "Rewrite a vague prompt so outputs are more consistent",
+      "inputs": [
+        "original_prompt",
+        "problem_observed"
+      ],
+      "prompt": "Improve this prompt. The problem observed was: {problem_observed}. Add a clear role, goal, inputs, constraints, and output format. Keep the original intent. Then explain in 3 bullets what you changed and why.\n\nOriginal prompt:\n{original_prompt}",
+      "qa_checks": [
+        "Original intent kept",
+        "Output format specified",
+        "Changes explained"
+      ],
+      "output_format": "Improved prompt, then 3 bullets"
+    },
+    {
+      "id": "PV-012",
+      "category": "Prompt improvement",
+      "title": "Generate test cases for a prompt",
+      "goal": "Create inputs to test whether a prompt behaves well",
+      "inputs": [
+        "prompt_to_test"
+      ],
+      "prompt": "Create 8 test inputs for the prompt below: 4 normal cases, 2 edge cases (missing or unusual input), and 2 tricky cases (requests that could cause invented facts or off-brand output). For each, describe what a good output should and should not contain.\n\nPrompt:\n{prompt_to_test}",
+      "qa_checks": [
+        "Includes edge and tricky cases",
+        "Expected behavior defined"
+      ],
+      "output_format": "Table: test input | type | good output should | should not"
+    }
+  ]
+}
